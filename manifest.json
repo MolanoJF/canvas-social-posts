@@ -1,0 +1,9 @@
+{
+  "id": "canvas-social-posts",
+  "name": "Canvas Social Posts",
+  "version": "0.5.0",
+  "minAppVersion": "1.15.1",
+  "description": "Preview public social posts and videos directly in Canvas.",
+  "author": "Felipe Molano",
+  "isDesktopOnly": true
+}

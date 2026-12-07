@@ -1,0 +1,112 @@
+.canvas-node .callout[data-callout="canvas-x-post"] {
+  --callout-color: var(--color-blue-rgb);
+  --callout-icon: lucide-message-circle;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  margin: 0;
+}
+.canvas-node .callout[data-callout="canvas-x-post"] .callout-title {
+  color: var(--text-normal);
+}
+.canvas-node .callout[data-callout="canvas-x-post"] .callout-content a {
+  font-size: var(--font-ui-small);
+}
+.canvas-social-embed {
+  position: absolute;
+  width: calc(100% - 32px);
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.canvas-social-embed iframe {
+  display: block;
+  width: 100%;
+  height: var(--canvas-social-x-height, 500px);
+  border: 0;
+}
+.canvas-node .callout.canvas-x-rendered {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.canvas-x-rendered > .callout-title,
+.canvas-x-rendered > .callout-content {
+  display: none;
+}
+.canvas-x-rendered > .canvas-social-embed {
+  position: static;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.canvas-node .callout:is([data-callout="canvas-linkedin-post"], [data-callout="canvas-threads-post"], [data-callout="canvas-youtube-post"], [data-callout="canvas-substack-post"], [data-callout="canvas-instagram-post"], [data-callout="canvas-tiktok-post"]) {
+  --callout-color: var(--color-blue-rgb);
+  --callout-icon: lucide-link;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  margin: 0;
+}
+.canvas-node .callout.canvas-social-rendered {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.canvas-social-rendered > .callout-title,
+.canvas-social-rendered > .callout-content > :not(:last-child) {
+  display: none;
+}
+.canvas-social-rendered > .callout-content {
+  order: 1;
+  font-size: var(--font-ui-small);
+}
+.canvas-social-rendered > .callout-content > :last-child {
+  margin: 8px 0 0;
+}
+.canvas-social-rendered > .canvas-social-embed {
+  position: static;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+  pointer-events: auto;
+}
+.canvas-social-rendered > .canvas-social-embed iframe {
+  height: max(180px, calc(var(--canvas-node-height, 690px) - 65px));
+  max-height: var(--canvas-social-frame-max-height, none);
+  border-radius: var(--radius-m);
+  background: white;
+}
+
+.canvas-social-tiktok-fallback img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+}
+.canvas-social-tiktok-fallback > p {
+  margin: 8px 0;
+}
+.canvas-social-tiktok-author {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.canvas-social-tiktok-caption {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.canvas-social-tiktok-status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.canvas-social-tiktok-status:empty {
+  display: none;
+}
